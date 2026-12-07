@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d17">
+  <meta name="description" content="누구나 자기 프로필로 사용하는 서브 전용 앱 MOONBOND SUB">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="moon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="moon.svg">
+  <title>MOONBOND · SUB</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div><div class="eyebrow">SUB EXCLUSIVE APP</div><h1>MOONBOND SUB <span>☾</span></h1><p>사용자별 독립 프로필로 쓰는 서브 전용 공간</p></div>
+      <div class="moon">🌙</div>
+    </header>
+    <main id="main">
+      <section class="panel" id="profileSetup">
+        <div class="badge badge-sub">SUB PROFILE</div>
+        <h2>내 프로필 선택 / 만들기</h2>
+        <p class="muted">다른 사람과 같은 기기나 브라우저를 써도 프로필 코드별로 데이터가 완전히 분리됩니다.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="profileSelect" style="flex:1;min-width:160px"></select>
+          <button id="switchProfileBtn" class="secondary">불러오기</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input id="newProfileName" placeholder="새 서브 프로필 이름 (예: 하나, 미니)">
+          <button id="createProfileBtn" class="primary" style="white-space:nowrap">새 프로필 생성</button>
+        </div>
+        <div class="profile-bar">
+          <span class="tiny" id="activeProfileInfo">현재 프로필: 기본 서브</span>
+          <button id="deleteProfileBtn" class="textbtn" style="color:#f4a8d0">현재 프로필 삭제</button>
+        </div>
+      </section>
+
+      <section id="appView">
+        <div class="hero panel">
+          <h2>오늘도 안전하고 다정하게 💜</h2>
+          <div class="heroGrid">
+            <div><small>활성 프로필</small><strong id="currentNickLabel">기본 서브</strong></div>
+            <div><small>모드</small><strong>서브 전용 (단독)</strong></div>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="서브 메뉴">
+          <button class="tab active" data-tab="diary">서브 일기</button>
+          <button class="tab" data-tab="mood">컨디션 · 케어</button>
+          <button class="tab" data-tab="routine">오늘의 루틴</button>
+          <button class="tab" data-tab="promise">경계 · 안전</button>
+          <button class="tab" data-tab="sticker">셀프 칭찬</button>
+          <button class="tab" data-tab="stampbook">도장책</button>
+        </nav>
+
+        <section class="panel content active" id="diary">
+          <h2>📖 서브 다이어리</h2>
+          <label>제목<input id="diaryTitle" placeholder="오늘의 마음 기록"></label>
+          <label>내용<textarea id="diaryBody" rows="4" placeholder="마음속 이야기를 편하게 적어보세요."></textarea></label>
+          <button class="primary" id="addDiary">일기 저장</button>
+          <div id="diaryList"></div>
+        </section>
+
+        <section class="panel content" id="mood">
+          <h2>💗 오늘의 컨디션 & 케어</h2>
+          <label>기분/상태<select id="moodValue"><option>😊 안정적이고 행복해요</option><option>🥰 다정한 칭찬과 애정이 필요해요</option><option>🥺 작아지고 어리광부리고 싶어요</option><option>😢 마음이 여리고 속상해요</option><option>😰 긴장되거나 불안해요</option><option>😴 피곤해서 푹 쉬고 싶어요</option></select></label>
+          <label>필요한 케어<select id="careValue"><option>따뜻하게 안아주고 토닥여주기</option><option>다정한 말로 칭찬해 주기</option><option>물 마시고 담요 덮고 휴식하기</option><option>조용히 곁에 있어주기</option><option>혼자만의 안정 시간 갖기</option><option>세이프워드 / 중단 의사 존중받기</option></select></label>
+          <label>메모<textarea id="moodNote" rows="3" placeholder="지금 필요한 케어나 메모를 적어두세요."></textarea></label>
+          <button class="primary" id="addMood">컨디션 기록</button>
+          <div id="moodList"></div>
+        </section>
+
+        <section class="panel content" id="routine">
+          <h2>🌷 오늘의 루틴</h2>
+          <div id="routineChecklist"></div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <input id="newRoutineInput" placeholder="새 루틴 추가">
+            <button id="addRoutineBtn" class="primary" style="white-space:nowrap">추가</button>
+          </div>
+        </section>
+
+        <section class="panel content" id="promise">
+          <h2>🛡️ 경계선 & 안전 원칙</h2>
+          <label>분류<select id="promiseType"><option>절대 경계선 (Hard Limit)</option><option>조율 가능 경계 (Soft Limit)</option><option>세이프워드 & 신호</option><option>애프터케어 요청사항</option><option>나와의 약속</option></select></label>
+          <label>내용<textarea id="promiseBody" rows="3" placeholder="경계선이나 안전 원칙을 적어주세요."></textarea></label>
+          <button class="primary" id="addPromise">경계 · 약속 저장</button>
+          <div id="promiseList"></div>
+          <div class="safety"><b>🛡️ 안전 안내</b><p>동의는 언제든 철회할 수 있으며, 불편하거나 무리되면 즉시 멈출 수 있습니다.</p></div>
+        </section>
+
+        <section class="panel content" id="sticker">
+          <h2>⭐ 셀프 칭찬 스티커</h2>
+          <label>스티커<select id="stickerEmoji"><option>🌸</option><option>💜</option><option>⭐</option><option>🐰</option><option>🧸</option><option>🎀</option></select></label>
+          <label>칭찬 문구<input id="praiseText" placeholder="오늘도 잘 지내서 기특해"></label>
+          <button class="primary" id="addSticker">스티커 붙이기</button>
+          <div id="stickerList"></div>
+        </section>
+
+        <section class="panel content" id="stampbook">
+          <div class="sb-hero"><small>SUB STAMP BOOK</small><h2>나만의 도장책 ♡</h2><p>작은 기록을 차곡차곡 채워가요</p><div>🐰 💜 🎀</div></div>
+          <div class="sb-stats">
+            <div class="sb-stat"><small>시작일</small><b id="sbDays">D+0</b><small id="sbSince">설정 안 됨</small></div>
+            <div class="sb-stat"><small>누적 칭찬</small><b id="sbPraiseTotal">0개</b><small>칭찬 도장</small></div>
+            <div class="sb-stat"><small>누적 미션</small><b id="sbPenaltyTotal">0개</b><small>동의 미션</small></div>
+          </div>
+          <div class="sb-switch"><button class="active" data-sbtab="praise">♡ 칭찬판 <span id="sbPraiseCount">0/30</span></button><button data-sbtab="penalty">✦ 미션판 <span id="sbPenaltyCount">0/30</span></button></div>
+          <div class="sb-card">
+            <small id="sbEyebrow">PRAISE STAMPS</small><h3 id="sbTitle">칭찬 도장판</h3>
+            <p id="sbProgressText">0 / 30개</p>
+            <div class="sb-progress"><i id="sbProgress" style="width:0%"></i></div>
+            <div class="sb-grid" id="sbGrid"></div>
+            <div class="sb-form"><input id="sbEntry" maxlength="90" placeholder="도장 메모를 적어주세요 ♡"><button class="primary" id="sbAdd">도장 찍기</button></div>
+            <div id="sbRecords"></div>
+          </div>
+          <div class="sb-card">
+            <h3>시작일 설정</h3>
+            <label>날짜<input id="sbStart" type="date"></label>
+            <button class="secondary" id="sbSaveDate">저장</button>
+          </div>
+        </section>
+
+        <div class="footerline">
+          <span>프로필별 로컬 저장</span>
+          <span style="display:flex;gap:8px">
+            <button id="exportBtn" class="textbtn">내보내기(JSON)</button>
+            <label class="textbtn" style="margin:0;cursor:pointer">가져오기<input id="importFile" type="file" accept="application/json" hidden></label>
+          </span>
+        </div>
+      </section>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const ROOT_KEY="moonbond_sub_multi_v1";
+const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)};
+
+const makeEmptyProfile=(name)=>({
+  name,
+  diary:[],mood:[],promise:[],sticker:[],
+  routines:[{text:"물 마시고 컨디션 확인하기",done:false},{text:"내 경계선 지키기",done:false}],
+  stamp:{start:"",praise:[],penalty:[]}
+});
+
+let root;
+try{root=JSON.parse(localStorage.getItem(ROOT_KEY)||"null")}catch(e){root=null}
+if(!root || !root.profiles || !Object.keys(root.profiles).length){
+  const id="sub_default";
+  root={activeId:id,profiles:{[id]:makeEmptyProfile("기본 서브")}};
+}
+const saveRoot=()=>localStorage.setItem(ROOT_KEY,JSON.stringify(root));
+const cur=()=>root.profiles[root.activeId] || root.profiles[Object.keys(root.profiles)[0]];
+
+let sbTab="praise";
+
+function refreshProfileUI(){
+  const p=cur();
+  $("profileSelect").innerHTML=Object.entries(root.profiles).map(([id,pr])=>`<option value="${safe(id)}" ${id===root.activeId?"selected":""}>${safe(pr.name)}</option>`).join("");
+  $("activeProfileInfo").textContent="현재 프로필: "+p.name;
+  $("currentNickLabel").textContent=p.name;
+  ["diary","mood","promise","sticker"].forEach(renderList);
+  renderRoutines();
+  sbRender();
+}
+
+$("switchProfileBtn").onclick=()=>{root.activeId=$("profileSelect").value;saveRoot();refreshProfileUI();toast("프로필을 불러왔어요.")};
+$("createProfileBtn").onclick=()=>{
+  const name=$("newProfileName").value.trim();
+  if(!name)return toast("프로필 이름을 입력해 주세요.");
+  const id="sub_"+Date.now().toString(36);
+  root.profiles[id]=makeEmptyProfile(name);
+  root.activeId=id;
+  $("newProfileName").value="";
+  saveRoot();refreshProfileUI();toast("새 서브 프로필을 만들었어요 💜");
+};
+$("deleteProfileBtn").onclick=()=>{
+  const keys=Object.keys(root.profiles);
+  if(keys.length<=1)return toast("최소 1개의 프로필은 남아 있어야 해요.");
+  if(!confirm(`'${cur().name}' 프로필과 기록을 삭제할까요?`))return;
+  delete root.profiles[root.activeId];
+  root.activeId=Object.keys(root.profiles)[0];
+  saveRoot();refreshProfileUI();toast("프로필을 삭제했어요.");
+};
+
+function renderList(k){
+  const id={diary:"diaryList",mood:"moodList",promise:"promiseList",sticker:"stickerList"}[k];
+  const list=cur()[k]||[];
+  $(id).innerHTML=list.map((x,i)=>{
+    const b={
+      diary:`<b>${safe(x.title||"무제")}</b><p>${safe(x.body)}</p>`,
+      mood:`<b>${safe(x.mood)}</b><p>케어: ${safe(x.care)}</p>${x.note?`<p>${safe(x.note)}</p>`:""}`,
+      promise:`<b>${safe(x.type)}</b><p>${safe(x.body)}</p>`,
+      sticker:`<div>${safe(x.emoji)} <b>${safe(x.praise)}</b></div>`
+    }[k];
+    return `<article class="record">${b}<small>${safe(x.time||"")} · <a href="#" data-del="${k}:${i}" style="color:#f4a8d0;text-decoration:none">삭제</a></small></article>`;
+  }).join("")||'<p class="muted">기록이 없어요.</p>';
+}
+
+document.addEventListener("click",e=>{
+  const del=e.target.dataset?.del;
+  if(!del)return;
+  e.preventDefault();
+  const [k,i]=del.split(":");
+  cur()[k].splice(Number(i),1);
+  saveRoot();renderList(k);toast("삭제했어요.");
+});
+
+function addRec(k,item){
+  item.time=new Date().toLocaleString("ko-KR",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  cur()[k].unshift(item);
+  saveRoot();renderList(k);toast("저장했어요 💜");
+}
+
+$("addDiary").onclick=()=>{const t=$("diaryTitle").value.trim(),b=$("diaryBody").value.trim();if(!t&&!b)return toast("내용을 입력해 주세요.");addRec("diary",{title:t,body:b});$("diaryTitle").value="";$("diaryBody").value=""};
+$("addMood").onclick=()=>{addRec("mood",{mood:$("moodValue").value,care:$("careValue").value,note:$("moodNote").value.trim()});$("moodNote").value=""};
+$("addPromise").onclick=()=>{const b=$("promiseBody").value.trim();if(!b)return toast("내용을 입력해 주세요.");addRec("promise",{type:$("promiseType").value,body:b});$("promiseBody").value=""};
+$("addSticker").onclick=()=>{const p=$("praiseText").value.trim();if(!p)return toast("칭찬 문구를 입력해 주세요.");addRec("sticker",{emoji:$("stickerEmoji").value,praise:p});$("praiseText").value=""};
+
+function renderRoutines(){
+  const rList=cur().routines||[];
+  $("routineChecklist").innerHTML=rList.map((r,i)=>`
+    <label class="check-row" style="flex-direction:row;margin:8px 0;color:var(--text)">
+      <span style="${r.done?"text-decoration:line-through;opacity:.6":""}">${safe(r.text)}</span>
+      <span style="display:flex;align-items:center;gap:10px">
+        <input type="checkbox" data-ridx="${i}" ${r.done?"checked":""}>
+        <button type="button" class="textbtn" data-rdel="${i}" style="color:#f4a8d0;padding:0">✕</button>
+      </span>
+    </label>
+  `).join("")||'<p class="muted">루틴이 없어요.</p>';
+}
+$("routineChecklist").onchange=e=>{const i=e.target.dataset?.ridx;if(i===undefined)return;cur().routines[Number(i)].done=e.target.checked;saveRoot();renderRoutines()};
+$("routineChecklist").onclick=e=>{const i=e.target.dataset?.rdel;if(i===undefined)return;cur().routines.splice(Number(i),1);saveRoot();renderRoutines()};
+$("addRoutineBtn").onclick=()=>{const t=$("newRoutineInput").value.trim();if(!t)return toast("루틴을 입력해 주세요.");cur().routines.push({text:t,done:false});$("newRoutineInput").value="";saveRoot();renderRoutines()};
+
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".content").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));
+});
+
+function sbRender(){
+  const sb=cur().stamp;
+  const start=sb.start?new Date(sb.start+"T00:00:00"):null, now=new Date();
+  const days=start?Math.max(0,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000)):0;
+  $("sbDays").textContent="D+"+days;
+  $("sbSince").textContent=sb.start?sb.start.replaceAll("-",".")+"부터":"설정 안 됨";
+  $("sbPraiseTotal").textContent=sb.praise.length+"개";
+  $("sbPenaltyTotal").textContent=sb.penalty.length+"개";
+  $("sbPraiseCount").textContent=(sb.praise.length%30)+"/30";
+  $("sbPenaltyCount").textContent=(sb.penalty.length%30)+"/30";
+  const arr=sb[sbTab], done=arr.length%30;
+  $("sbEyebrow").textContent=sbTab==="praise"?"PRAISE STAMPS":"SELF MISSIONS";
+  $("sbTitle").textContent=sbTab==="praise"?"칭찬 도장판":"미션 도장판";
+  $("sbProgressText").textContent=done+" / 30개";
+  $("sbProgress").style.width=(done/30*100)+"%";
+  $("sbGrid").innerHTML=Array.from({length:30},(_,i)=>`<div class="sb-stamp ${i<done?"done":""}">${i<done?(sbTab==="praise"?"💜":"✦"):String(i+1).padStart(2,"0")}</div>`).join("");
+  $("sbRecords").innerHTML=arr.slice().reverse().slice(0,10).map(x=>`<div class="sb-record">${sbTab==="praise"?"💗":"✦"} ${safe(x.text)}<small>${safe(x.date)}</small></div>`).join("")||'<p class="muted">도장 기록이 없어요.</p>';
+  document.querySelectorAll("[data-sbtab]").forEach(b=>b.classList.toggle("active",b.dataset.sbtab===sbTab));
+  $("sbStart").value=sb.start||"";
+}
+document.querySelectorAll("[data-sbtab]").forEach(b=>b.onclick=()=>{sbTab=b.dataset.sbtab;sbRender()});
+$("sbAdd").onclick=()=>{
+  const text=$("sbEntry").value.trim();if(!text)return toast("내용을 입력해 주세요.");
+  if(sbTab==="penalty"&&!confirm("스스로 동의한 가벼운 미션인가요?"))return;
+  cur().stamp[sbTab].push({text,date:new Date().toLocaleDateString("ko-KR")});
+  $("sbEntry").value="";saveRoot();sbRender();toast("도장을 찍었어요 💜");
+};
+$("sbSaveDate").onclick=()=>{cur().stamp.start=$("sbStart").value;saveRoot();sbRender();toast("시작일을 저장했어요.")};
+
+$("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(cur(),null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`moonbond_sub_${cur().name}.json`;a.click();
+};
+$("importFile").onchange=async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+    const obj=JSON.parse(await file.text());
+    const id="sub_imp_"+Date.now().toString(36);
+    const base=makeEmptyProfile(obj.name||"가져온 서브");
+    root.profiles[id]={...base,...obj,stamp:{...base.stamp,...(obj.stamp||{})}};
+    root.activeId=id;saveRoot();refreshProfileUI();toast("프로필을 가져왔어요.");
+  }catch(err){toast("올바른 백업 파일이 아니에요.")}
+  e.target.value="";
+};
+
+refreshProfileUI();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+})();
+</script>
+</body>
+</html>
